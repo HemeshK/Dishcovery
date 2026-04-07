@@ -46,7 +46,7 @@ const token = localStorage.getItem("token");
     const fetchRestaurant = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/restaurants/${restaurantId}`
+          `http://localhost:5001/api/restaurants/${restaurantId}`
         );
         setRestaurantData(response.data);
       } catch (error) {
@@ -61,7 +61,7 @@ const token = localStorage.getItem("token");
   useEffect(() => {
     const fetchMe = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/auth/me", axiosConfig);
+        const res = await axios.get("http://localhost:5001/api/auth/me", axiosConfig);
         setUserId(res.data.USER_ID || res.data.user_id);
       } catch (err) {
         console.error("Auth error:", err);
@@ -255,7 +255,7 @@ const token = localStorage.getItem("token");
       onClick={async () => {
         try {
           setSubmitting(true);
-          await axios.post("http://localhost:5000/api/reviews", {
+          await axios.post("http://localhost:5001/api/reviews", {
             restaurant_id: restaurant.RESTAURANT_ID,
             user_id: userId, // TODO: replace with logged-in user ID
             rating: userRating,
@@ -273,7 +273,7 @@ const token = localStorage.getItem("token");
 
           // Refresh restaurant data (to show updated reviews)
           const updated = await axios.get(
-            `http://localhost:5000/api/restaurants/${restaurantId}`
+            `http://localhost:5001/api/restaurants/${restaurantId}`
           );
           setRestaurantData(updated.data);
         } catch (err) {

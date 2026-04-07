@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+# Dishcovery 🍽️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Dishcovery** is a full-stack restaurant discovery and social dining web application originally built for a DBMS lab project. It allows users to find restaurants on a map, read/write reviews, follow other foodies, and get personalized and trending restaurant recommendations. 
 
-Currently, two official plugins are available:
+The project is built with a React/Vite frontend and a Node.js Express backend, connected to an **Oracle Database** to demonstrate complex DBMS concepts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🌟 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **Location-Based Discovery:** A Google Map interface that plots restaurants around Manipal/Udupi.
+*   **Social Dining Feed:** Follow other users and view a real-time feed of their restaurant reviews.
+*   **Smart Recommendations:** 
+    *   **"For You":** Proximity-based recommendations calculated directly in SQL using the Haversine formula.
+    *   **"Trending":** Highlights highly-rated restaurants with a large number of recent reviews.
+*   **Reviews & Favourites:** Users can leave star ratings and reviews, like other users' reviews, and save their favorite restaurants.
+*   **DBMS Highlights:** Demonstrates advanced database design including PL/SQL stored procedures, triggers, sequences, complex JOINs, subqueries, aggregate functions natively running in Oracle.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Frontend
+- **React 19 + TypeScript**
+- **Vite** (Build Tool)
+- **shadcn/ui** (Accessible UI components built over Radix UI)
+- **Tailwind CSS** (Styling)
+- **React Google Maps API**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Backend
+- **Node.js + Express 5**
+- **oracledb** (Official Node.js driver for Oracle)
+- **JSON Web Tokens (JWT)** (Stateless Authentication)
+- **bcrypt** (Password Hashing)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Database
+- **Oracle XE (21c)** running in a Docker container.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🚀 How to Run Locally
+
+Running this project involves three parts: the database, the backend, and the frontend.
+
+### Prerequisites
+- Node.js (v18+)
+- Docker Desktop (for the Oracle DB)
+
+### 1. Database Setup (Docker)
+
+Ensure Docker Desktop is open and fully running, then execute the setup script:
+
+```bash
+cd backend
+chmod +x setup-oracle.sh
+./setup-oracle.sh
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+> **What this does:** It pulls an ARM64-compatible Oracle XE 21c Docker image, creates a container named `oracle-xe-dishcovery` on port `1521`, waits for initialization, and runs `schema.sql` which creates 6 tables, 2 sequences, 1 stored procedure, and populates the DB with seed data (restaurants, sample users, reviews).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Run the Backend API
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open a new terminal and run:
+
+```bash
+cd backend
+npm install
+node server.js
 ```
+
+The Express server will start on `http://localhost:5001` and establish connection pooling with the Oracle database.
+
+### 3. Run the Frontend App
+
+Open another terminal and run:
+
+```bash
+npm install
+npm run dev
+```
+
+The Vite dev server will start on `http://localhost:5173`. Open this URL in your browser to start using Dishcovery!
+
+*Note: Since the seeded passwords are placeholder bcrypt hashes, please **sign up** for a new account through the app interface.*
+
+---
+
+## 📁 Key File Structure
+
+```
+.
+├── backend/
+│   ├── config/db.js              # Oracle connection pool config
+│   ├── routes/                   # API logic (auth, restaurants, reviews, social)
+│   ├── services/oracleService.js # Query execution wrapper
+│   ├── schema.sql                # Full DB definition and seed data
+│   ├── setup-oracle.sh           # Docker bootstrapper 
+│   └── server.js                 # Express entry point
+├── src/
+│   ├── components/
+│   │   ├── screens/              # Core pages (HomeMap, RestaurantDetails, SocialFeed)
+│   │   └── ui/                   # Reusable shadcn/ui library
+│   ├── App.tsx                   # Main SPA router state
+│   └── index.css                 # Global styles and Tailwind directives
+└── README.md
+```
+
+---
+
+## 📝 Recent Updates
+
+- Fixed Express 5 `body-parser` and `res.send` asynchronous unhandled rejection crashes.
+- Adjusted server and Oracle connection initialization to ensure stable event-loop integration.
+- Switched default backend port to `:5001` to resolve conflicts with macOS AirPlay Receiver.
+- Fully dockerized the Oracle XE setup for easy cross-platform reproducibility (including Mac ARM64).

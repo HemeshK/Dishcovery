@@ -22,7 +22,7 @@ export function RecommendationsScreen({ onNavigate }: RecommendationsScreenProps
   useEffect(() => {
     const fetchForYou = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/recommendations/foryou");
+        const res = await axios.get("http://localhost:5001/api/recommendations/foryou");
         setForYou(res.data);
       } catch (err) {
         console.error("Error fetching for-you:", err);
@@ -31,7 +31,7 @@ export function RecommendationsScreen({ onNavigate }: RecommendationsScreenProps
 
     const fetchTrending = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/recommendations/trending");
+        const res = await axios.get("http://localhost:5001/api/recommendations/trending");
         setTrending(res.data);
       } catch (err) {
         console.error("Error fetching trending:", err);

@@ -39,7 +39,7 @@ export function SocialFeedScreen({ onNavigate }: SocialFeedScreenProps) {
   useEffect(() => {
     const fetchMe = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/auth/me", axiosConfig);
+        const res = await axios.get("http://localhost:5001/api/auth/me", axiosConfig);
         setUserId(res.data.USER_ID || res.data.user_id);
       } catch (err) {
         console.error("Auth error:", err);
@@ -53,7 +53,7 @@ export function SocialFeedScreen({ onNavigate }: SocialFeedScreenProps) {
     if (!userId) return;
     const fetchFeed = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/social/feed/${userId}`, axiosConfig);
+        const res = await axios.get(`http://localhost:5001/api/social/feed/${userId}`, axiosConfig);
         setFeedPosts(res.data || []);
       } catch (err) {
         console.error("Error fetching feed:", err);
@@ -67,7 +67,7 @@ export function SocialFeedScreen({ onNavigate }: SocialFeedScreenProps) {
     if (!userId) return;
     const fetchFollowing = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/social/following/${userId}`, axiosConfig);
+        const res = await axios.get(`http://localhost:5001/api/social/following/${userId}`, axiosConfig);
         setFollowing(res.data || []);
       } catch (err) {
         console.error("Error fetching following list:", err);
@@ -84,7 +84,7 @@ export function SocialFeedScreen({ onNavigate }: SocialFeedScreenProps) {
     }
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/social/search?q=${encodeURIComponent(query.trim())}`,
+        `http://localhost:5001/api/social/search?q=${encodeURIComponent(query.trim())}`,
         axiosConfig
       );
       setSearchResults(res.data || []);
@@ -99,7 +99,7 @@ export function SocialFeedScreen({ onNavigate }: SocialFeedScreenProps) {
     if (!userId) return;
     try {
       await axios.post(
-        "http://localhost:5000/api/social/follow",
+        "http://localhost:5001/api/social/follow",
         { follower_id: userId, following_id: targetId },
         axiosConfig
       );
@@ -113,7 +113,7 @@ export function SocialFeedScreen({ onNavigate }: SocialFeedScreenProps) {
   const handleUnfollow = async (targetId: number) => {
     if (!userId) return;
     try {
-      await axios.delete("http://localhost:5000/api/social/unfollow", {
+      await axios.delete("http://localhost:5001/api/social/unfollow", {
         ...axiosConfig,
         data: { follower_id: userId, following_id: targetId },
       });
@@ -127,7 +127,7 @@ const handleToggleLike = async (reviewId: number) => {
   const isLiked = likedPosts.includes(reviewId);
   try {
     const res = await axios.post(
-      `http://localhost:5000/api/reviews/${reviewId}/toggle-like`,
+      `http://localhost:5001/api/reviews/${reviewId}/toggle-like`,
       { isLiked }
     );
 
@@ -321,7 +321,7 @@ const handleToggleLike = async (reviewId: number) => {
       size="sm"
       onClick={async () => {
         try {
-          await axios.post(`http://localhost:5000/api/social/follow`, {
+          await axios.post(`http://localhost:5001/api/social/follow`, {
             follower_id: userId, // ✅ use logged-in user ID here
             following_id: user.USER_ID,
           });

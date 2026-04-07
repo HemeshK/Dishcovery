@@ -41,7 +41,7 @@ export function HomeMapScreen({ onNavigate }: HomeMapScreenProps) {
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/restaurants");
+        const res = await fetch("http://localhost:5001/api/restaurants");
         const data = await res.json();
             console.log("Fetched restaurants:", data); // 👈 Add this
 

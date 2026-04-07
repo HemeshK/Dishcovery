@@ -60,7 +60,7 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/api/user/profile", {
+        const res = await fetch("http://localhost:5001/api/user/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
@@ -88,7 +88,7 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
     const fetchReviews = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/api/user/reviews", {
+        const res = await fetch("http://localhost:5001/api/user/reviews", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
